@@ -1,28 +1,47 @@
 import { useState } from "react";
 import { CTA_OPTIONS } from "../data/mock";
 import { Button } from "./ui/button";
-import { ArrowRight, Send, X } from "lucide-react";
+import { ArrowRight, Send, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import axios from "axios";
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 export const CTABlock = () => {
   const [selectedPath, setSelectedPath] = useState(null);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.email) {
       toast.error("Please fill in your name and email.");
       return;
     }
-    // Mock submission
-    setSubmitted(true);
-    toast.success("Thank you! We'll be in touch shortly.");
-    setTimeout(() => {
-      setSubmitted(false);
-      setSelectedPath(null);
-      setFormData({ name: "", email: "", message: "" });
-    }, 4000);
+
+    setLoading(true);
+    try {
+      await axios.post(`${API}/enquiries`, {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message || null,
+        selected_path: selectedPath,
+      });
+      setSubmitted(true);
+      toast.success("Thank you! We'll be in touch shortly.");
+      setTimeout(() => {
+        setSubmitted(false);
+        setSelectedPath(null);
+        setFormData({ name: "", email: "", message: "" });
+      }, 5000);
+    } catch (err) {
+      console.error("Enquiry submission error:", err);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
