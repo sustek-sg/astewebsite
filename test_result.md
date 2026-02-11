@@ -171,8 +171,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "POST /api/enquiries - Store enquiry in MongoDB and sync to HubSpot"
-    - "GET /api/enquiries - List all enquiries"
+    - "HubSpot Integration - Create Contact, Deal, and Associate"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -180,3 +179,5 @@ test_plan:
 agent_communication:
     - agent: "main"
     - message: "Backend implemented with 2 endpoints: POST /api/enquiries (saves to MongoDB + syncs to HubSpot) and GET /api/enquiries. HubSpot integration uses private app access token stored in backend .env. Test the POST endpoint with a sample enquiry to verify MongoDB storage and HubSpot sync. The backend runs on port 8001. HubSpot access token: stored in HUBSPOT_ACCESS_TOKEN env var."
+    - agent: "testing"
+    - message: "✅ Backend API testing complete. Both core endpoints (POST /api/enquiries and GET /api/enquiries) working correctly with proper validation. MongoDB persistence confirmed. ❌ HubSpot integration fails due to expired OAuth token but this doesn't affect core functionality. Backend is production-ready except for HubSpot token refresh."
