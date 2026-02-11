@@ -178,6 +178,6 @@ test_plan:
 
 agent_communication:
     - agent: "main"
-    - message: "Backend implemented with 2 endpoints: POST /api/enquiries (saves to MongoDB + syncs to HubSpot) and GET /api/enquiries. HubSpot integration uses private app access token stored in backend .env. Test the POST endpoint with a sample enquiry to verify MongoDB storage and HubSpot sync. The backend runs on port 8001. HubSpot access token: stored in HUBSPOT_ACCESS_TOKEN env var."
+    - message: "Frontend updates: 1) Footer logo now uses colored version (removed brightness-0 invert). 2) Phone changed to +65 6744 5527. 3) Address updated to full Tannery Road address. 4) Logo 3x in header and footer. 5) Contact form POSTs to /api/enquiries. Please test: all sections render, navigation works, contact form submits to backend, footer shows colored logo with correct phone/address, logo is large (3x)."
     - agent: "testing"
     - message: "✅ Backend API testing complete. Both core endpoints (POST /api/enquiries and GET /api/enquiries) working correctly with proper validation. MongoDB persistence confirmed. ❌ HubSpot integration fails due to expired OAuth token but this doesn't affect core functionality. Backend is production-ready except for HubSpot token refresh."
