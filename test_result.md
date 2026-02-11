@@ -107,39 +107,48 @@ user_problem_statement: "Build Asterisk Computer website with contact form that 
 backend:
   - task: "POST /api/enquiries - Store enquiry in MongoDB and sync to HubSpot"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "Implemented POST /api/enquiries endpoint. Saves to MongoDB, then calls HubSpot API to create Contact + Deal + Association. HubSpot errors are logged but don't fail the request."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ POST /api/enquiries working correctly. Returns 201 with all required fields (id, name, email, selected_path, created_at). Successfully saves to MongoDB. HubSpot sync fails due to expired OAuth token (expected in test env) but enquiry is still saved correctly. Validation working - returns 422 for missing/empty required fields."
 
   - task: "GET /api/enquiries - List all enquiries"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "Implemented GET /api/enquiries endpoint returning all enquiries from MongoDB."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ GET /api/enquiries working correctly. Returns 200 with array of enquiry objects. All required fields present in response structure. Successfully retrieves enquiries from MongoDB."
 
   - task: "HubSpot Integration - Create Contact, Deal, and Associate"
     implemented: true
-    working: "NA"
+    working: false
     file: "hubspot_service.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "HubSpotService class with create_contact, create_deal, associate_contact_with_deal, and create_contact_and_deal methods. Uses httpx for async HTTP. Token in .env."
+        - working: false
+        - agent: "testing"
+        - comment: "❌ HubSpot integration fails with 401 error: 'The OAuth token used to make this call expired 20495 day(s) ago.' The integration code is correctly implemented but requires a valid HubSpot access token. Core enquiry functionality still works as HubSpot errors don't fail the request."
 
 frontend:
   - task: "Contact form submission via real API"
