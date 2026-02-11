@@ -11,7 +11,7 @@ export const Footer = () => {
             <img
               src="/assets/logo-full.svg"
               alt="Asterisk Computer"
-              className="h-[120px] w-auto mb-5 brightness-0 invert opacity-90"
+              className="h-[120px] w-auto mb-5"
             />
             <p className="text-sm text-[#A9B294] leading-relaxed max-w-xs mb-6">
               {FOOTER.tagline}
