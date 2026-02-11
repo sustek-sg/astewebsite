@@ -38,6 +38,28 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+
+# ----- Enquiry Models -----
+
+class EnquiryCreate(BaseModel):
+    name: str = Field(..., min_length=1)
+    email: str = Field(..., min_length=1)
+    message: Optional[str] = None
+    selected_path: str = Field(..., min_length=1)
+
+
+class EnquiryResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    id: str
+    name: str
+    email: str
+    message: Optional[str] = None
+    selected_path: str
+    hubspot_contact_id: Optional[str] = None
+    hubspot_deal_id: Optional[str] = None
+    created_at: datetime
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
