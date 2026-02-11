@@ -101,3 +101,73 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build Asterisk Computer website with contact form that stores enquiries in MongoDB and syncs to HubSpot CRM (Contact + Deal creation)"
+
+backend:
+  - task: "POST /api/enquiries - Store enquiry in MongoDB and sync to HubSpot"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented POST /api/enquiries endpoint. Saves to MongoDB, then calls HubSpot API to create Contact + Deal + Association. HubSpot errors are logged but don't fail the request."
+
+  - task: "GET /api/enquiries - List all enquiries"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented GET /api/enquiries endpoint returning all enquiries from MongoDB."
+
+  - task: "HubSpot Integration - Create Contact, Deal, and Associate"
+    implemented: true
+    working: "NA"
+    file: "hubspot_service.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "HubSpotService class with create_contact, create_deal, associate_contact_with_deal, and create_contact_and_deal methods. Uses httpx for async HTTP. Token in .env."
+
+frontend:
+  - task: "Contact form submission via real API"
+    implemented: true
+    working: "NA"
+    file: "src/components/CTABlock.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: "NA"
+        - agent: "main"
+        - comment: "Updated CTABlock to POST to /api/enquiries with axios. Added loading spinner and error handling."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "POST /api/enquiries - Store enquiry in MongoDB and sync to HubSpot"
+    - "GET /api/enquiries - List all enquiries"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+    - message: "Backend implemented with 2 endpoints: POST /api/enquiries (saves to MongoDB + syncs to HubSpot) and GET /api/enquiries. HubSpot integration uses private app access token stored in backend .env. Test the POST endpoint with a sample enquiry to verify MongoDB storage and HubSpot sync. The backend runs on port 8001. HubSpot access token: stored in HUBSPOT_ACCESS_TOKEN env var."
