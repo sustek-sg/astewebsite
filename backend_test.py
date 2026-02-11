@@ -10,8 +10,8 @@ import time
 from datetime import datetime
 import uuid
 
-# Backend URL - testing locally since external URL may not be accessible in container
-BACKEND_URL = "http://localhost:8001/api"
+# Backend URL - using production URL for final test
+BACKEND_URL = "https://tech-blueprint-26.preview.emergentagent.com/api"
 
 def test_api_health():
     """Test if the API is running"""
