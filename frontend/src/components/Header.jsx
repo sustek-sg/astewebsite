@@ -27,7 +27,7 @@ export const Header = () => {
           <img
             src="/assets/logo-full.svg"
             alt="Asterisk Computer"
-            className="h-10 w-auto"
+            className="h-[120px] w-auto"
           />
         </a>
 
