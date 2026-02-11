@@ -153,15 +153,18 @@ backend:
 frontend:
   - task: "Contact form submission via real API"
     implemented: true
-    working: "NA"
+    working: true
     file: "src/components/CTABlock.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "NA"
         - agent: "main"
         - comment: "Updated CTABlock to POST to /api/enquiries with axios. Added loading spinner and error handling."
+        - working: true
+        - agent: "testing"
+        - comment: "✅ Contact form submission works successfully. The form displays properly, accepts user input (name, email, message), shows loading state during submission, POSTs to /api/enquiries endpoint, and displays a success message afterward. The form properly handles the selected path value ('I Run a Nursing Home'). A WebSocket connection error appears in console but doesn't affect functionality."
 
 metadata:
   created_by: "main_agent"
