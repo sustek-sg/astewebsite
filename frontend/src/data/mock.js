@@ -209,8 +209,8 @@ export const FOOTER = {
   ],
   contact: {
     email: "info@asterisk.com.sg",
-    phone: "+65 6324 0978",
-    address: "Singapore",
+    phone: "+65 6744 5527",
+    address: "35 Tannery Road #02-07 Tannery Block Ruby Industrial Complex, Singapore 347740",
   },
   copyright: `© ${new Date().getFullYear()} Asterisk Computer Pte Ltd. All rights reserved.`,
 };
