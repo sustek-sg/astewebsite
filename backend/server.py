@@ -89,6 +89,84 @@ async def get_status_checks():
     
     return status_checks
 
+
+# ----- Enquiry Endpoints -----
+
+hubspot = HubSpotService()
+
+
+@api_router.post("/enquiries", response_model=EnquiryResponse, status_code=201)
+async def create_enquiry(data: EnquiryCreate):
+    """
+    Receive contact form submission, store in MongoDB, sync to HubSpot (Contact + Deal).
+    """
+    # Split name into first/last
+    name_parts = data.name.strip().split(" ", 1)
+    firstname = name_parts[0]
+    lastname = name_parts[1] if len(name_parts) > 1 else ""
+
+    # Build enquiry document
+    enquiry_id = str(uuid.uuid4())
+    now = datetime.now(timezone.utc)
+
+    doc = {
+        "id": enquiry_id,
+        "name": data.name,
+        "email": data.email,
+        "message": data.message,
+        "selected_path": data.selected_path,
+        "hubspot_contact_id": None,
+        "hubspot_deal_id": None,
+        "created_at": now.isoformat(),
+    }
+
+    # Save to MongoDB first
+    await db.enquiries.insert_one(doc)
+    logger.info(f"Enquiry saved to MongoDB: {enquiry_id}")
+
+    # Sync to HubSpot (non-blocking — don't fail the request if HubSpot errors)
+    try:
+        hs_result = await hubspot.create_contact_and_deal(
+            firstname=firstname,
+            lastname=lastname,
+            email=data.email,
+            selected_path=data.selected_path,
+            message=data.message,
+        )
+
+        # Update MongoDB with HubSpot IDs
+        update_fields = {}
+        if hs_result.get("hubspot_contact_id"):
+            update_fields["hubspot_contact_id"] = hs_result["hubspot_contact_id"]
+            doc["hubspot_contact_id"] = hs_result["hubspot_contact_id"]
+        if hs_result.get("hubspot_deal_id"):
+            update_fields["hubspot_deal_id"] = hs_result["hubspot_deal_id"]
+            doc["hubspot_deal_id"] = hs_result["hubspot_deal_id"]
+
+        if update_fields:
+            await db.enquiries.update_one(
+                {"id": enquiry_id}, {"$set": update_fields}
+            )
+            logger.info(f"HubSpot IDs updated for enquiry {enquiry_id}")
+
+    except Exception as e:
+        logger.error(f"HubSpot sync failed for enquiry {enquiry_id}: {e}")
+        # Don't fail the request — the enquiry is still saved in MongoDB
+
+    # Return response
+    doc["created_at"] = now
+    return EnquiryResponse(**doc)
+
+
+@api_router.get("/enquiries", response_model=List[EnquiryResponse])
+async def get_enquiries():
+    """List all enquiries."""
+    enquiries = await db.enquiries.find({}, {"_id": 0}).to_list(1000)
+    for e in enquiries:
+        if isinstance(e.get("created_at"), str):
+            e["created_at"] = datetime.fromisoformat(e["created_at"])
+    return enquiries
+
 # Include the router in the main app
 app.include_router(api_router)
 
