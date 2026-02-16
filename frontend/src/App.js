@@ -43,6 +43,18 @@ const PatientBillingLayout = () => {
   );
 };
 
+const ErpCrmLayout = () => {
+  return (
+    <>
+      <Header />
+      <main>
+        <ErpCrmPage />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   return (
     <div className="App">
