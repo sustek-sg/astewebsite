@@ -56,6 +56,18 @@ const ErpCrmLayout = () => {
   );
 };
 
+const DataScienceLayout = () => {
+  return (
+    <>
+      <Header />
+      <main>
+        <DataSciencePage />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   return (
     <div className="App">
