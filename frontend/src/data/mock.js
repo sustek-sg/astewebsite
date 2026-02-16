@@ -88,7 +88,7 @@ export const PILLARS = [
       "Tailored workflows for nursing homes",
       "Built for operational finance teams",
     ],
-    cta: "See How LTC Billing Can Be Automated",
+    cta: "Explore Patient Billing & Accounting",
     color: "#E95D54",
   },
 ];
