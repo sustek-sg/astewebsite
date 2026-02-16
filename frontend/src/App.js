@@ -12,6 +12,7 @@ import { CTABlock } from "./components/CTABlock";
 import { Footer } from "./components/Footer";
 import PatientBillingPage from "./components/PatientBillingPage";
 import ErpCrmPage from "./components/ErpCrmPage";
+import DataSciencePage from "./components/DataSciencePage";
 
 const HomePage = () => {
   return (
