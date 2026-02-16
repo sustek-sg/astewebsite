@@ -222,7 +222,10 @@ metadata:
 
 test_plan:
   current_focus:
-    - "HubSpot Integration - Create Contact, Deal, and Associate"
+    - "Patient Billing page implementation"
+    - "Home page LTC/Core Focus pillar with Patient Billing CTA"
+    - "Footer with Patient Billing & Accounting link"
+    - "SME Stack section with Patient Billing module"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
