@@ -150,7 +150,7 @@ export const SME_STACK = {
     {
       level: 3,
       label: "Industry Modules",
-      items: ["LTC Billing", "Marine Ops", "NPO", "Distribution"],
+      items: ["Patient Billing", "Marine Ops", "NPO", "Distribution"],
       color: "#E95D54",
       icon: Factory,
     },
