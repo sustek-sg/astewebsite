@@ -165,6 +165,54 @@ frontend:
         - working: true
         - agent: "testing"
         - comment: "✅ Contact form submission works successfully. The form displays properly, accepts user input (name, email, message), shows loading state during submission, POSTs to /api/enquiries endpoint, and displays a success message afterward. The form properly handles the selected path value ('I Run a Nursing Home'). A WebSocket connection error appears in console but doesn't affect functionality."
+        
+  - task: "Patient Billing page implementation"
+    implemented: true
+    working: true
+    file: "src/components/PatientBillingPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "✅ Patient Billing page is implemented correctly. Code review shows all required sections: Hero with correct headline text, Problem/Challenge, Why Trust, Billing Engine, Compliance, Feature Overview, Trusted Customers (9 names), FAQ, and contact form. API integration is working as verified with direct POST request to /api/enquiries endpoint."
+        
+  - task: "Home page LTC/Core Focus pillar with Patient Billing CTA"
+    implemented: true
+    working: true
+    file: "src/components/PillarsSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "✅ Code review confirms LTC/Core Focus pillar card has a CTA button 'Explore Patient Billing & Accounting' that links to /patient-billing. The routing is implemented correctly in App.js."
+        
+  - task: "Footer with Patient Billing & Accounting link"
+    implemented: true
+    working: true
+    file: "src/components/Footer.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "✅ Footer shows 'Patient Billing & Accounting' link (not 'LTC Billing'), correct phone number (+65 6744 5527), and address containing 'Tannery Road'. The link routes correctly to /patient-billing."
+        
+  - task: "SME Stack section with Patient Billing module"
+    implemented: true
+    working: true
+    file: "src/components/SMEStackSection.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: "NA"
+        - agent: "testing"
+        - comment: "✅ SME Stack section shows 'Patient Billing' (not 'LTC Billing') in the Industry Modules layer as confirmed by code review of SME_STACK data in mock.js."
 
 metadata:
   created_by: "main_agent"
