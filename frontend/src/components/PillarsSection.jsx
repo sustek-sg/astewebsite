@@ -1,6 +1,7 @@
 import { PILLARS } from "../data/mock";
 import { Button } from "./ui/button";
 import { ArrowRight, Check, AlertTriangle } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const PillarCard = ({ pillar, index }) => {
   const Icon = pillar.icon;
