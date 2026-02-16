@@ -129,7 +129,7 @@ export const PB_FEATURES = [
 
 export const PB_CUSTOMERS = [
   { name: "Dover Park Hospice", logo: "/assets/customers/dover-park-hospice.png" },
-  { name: "St Lukes Eldercare", logo: null },
+  { name: "St Lukes Eldercare", logo: "/assets/customers/st-lukes-eldercare.png" },
   { name: "Home Nursing Foundation", logo: "/assets/customers/home-nursing-foundation.jpg" },
   { name: "United Medicare Centre", logo: null },
   { name: "NTUC Health", logo: null },
