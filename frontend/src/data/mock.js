@@ -184,8 +184,8 @@ export const FOOTER = {
     {
       heading: "Solutions",
       items: [
-        { label: "AI Design Factory", href: "#" },
-        { label: "Data Science", href: "#" },
+        { label: "AI Design Factory", href: "/data-science" },
+        { label: "Data Science", href: "/data-science" },
         { label: "Patient Billing & Accounting", href: "/patient-billing" },
         { label: "ERP & CRM", href: "/erp-crm" },
       ],
