@@ -10,6 +10,7 @@ import { AdvantageSection } from "./components/AdvantageSection";
 import { SMEStackSection } from "./components/SMEStackSection";
 import { CTABlock } from "./components/CTABlock";
 import { Footer } from "./components/Footer";
+import PatientBillingPage from "./components/PatientBillingPage";
 
 const HomePage = () => {
   return (
@@ -29,12 +30,25 @@ const HomePage = () => {
   );
 };
 
+const PatientBillingLayout = () => {
+  return (
+    <>
+      <Header />
+      <main>
+        <PatientBillingPage />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/patient-billing" element={<PatientBillingLayout />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
