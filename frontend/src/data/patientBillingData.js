@@ -128,15 +128,15 @@ export const PB_FEATURES = [
 ];
 
 export const PB_CUSTOMERS = [
-  "Dover Park Hospice",
-  "St Lukes Eldercare",
-  "Home Nursing Foundation",
-  "United Medicare Centre",
-  "NTUC Health",
-  "Lentor Health",
-  "APEX Harmony Lodge",
-  "Man Fut Tong Nursing Home",
-  "HCA Hospice Care",
+  { name: "Dover Park Hospice", logo: "/assets/customers/dover-park-hospice.png" },
+  { name: "St Lukes Eldercare", logo: null },
+  { name: "Home Nursing Foundation", logo: "/assets/customers/home-nursing-foundation.jpg" },
+  { name: "United Medicare Centre", logo: null },
+  { name: "NTUC Health", logo: null },
+  { name: "Lentor Health", logo: "/assets/customers/lentor-health.png" },
+  { name: "APEX Harmony Lodge", logo: "/assets/customers/apex-harmony-lodge.jpg" },
+  { name: "Man Fut Tong Nursing Home", logo: null },
+  { name: "HCA Hospice Care", logo: "/assets/customers/hca-hospice-care.jpg" },
 ];
 
 export const PB_AUDIENCE = [
