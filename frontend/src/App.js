@@ -11,6 +11,7 @@ import { SMEStackSection } from "./components/SMEStackSection";
 import { CTABlock } from "./components/CTABlock";
 import { Footer } from "./components/Footer";
 import PatientBillingPage from "./components/PatientBillingPage";
+import ErpCrmPage from "./components/ErpCrmPage";
 
 const HomePage = () => {
   return (
