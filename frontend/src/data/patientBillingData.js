@@ -135,7 +135,7 @@ export const PB_CUSTOMERS = [
   { name: "NTUC Health", logo: "/assets/customers/ntuc-health.jpg" },
   { name: "Lentor Health", logo: "/assets/customers/lentor-health.png" },
   { name: "APEX Harmony Lodge", logo: "/assets/customers/apex-harmony-lodge.jpg" },
-  { name: "Man Fut Tong Nursing Home", logo: null },
+  { name: "Man Fut Tong Nursing Home", logo: "/assets/customers/man-fut-tong.jpg" },
   { name: "HCA Hospice Care", logo: "/assets/customers/hca-hospice-care.jpg" },
 ];
 
