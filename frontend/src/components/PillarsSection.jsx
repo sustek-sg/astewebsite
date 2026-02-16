@@ -126,21 +126,27 @@ const PillarCard = ({ pillar, index }) => {
 
       {/* CTA */}
       <div className={`px-8 lg:px-10 pb-8 lg:pb-10 ${ isLTC ? "lg:col-span-2" : "" }`}>
-        <a href="#contact">
-          <Button
-            className={`group/btn transition-all duration-300 font-semibold rounded-xl px-6 py-3 ${
-              isLTC
-                ? "bg-[#E95D54] hover:bg-[#d44d44] text-white hover:shadow-lg hover:shadow-[#E95D54]/20"
-                : "bg-white border-2 hover:shadow-lg text-[#494546] hover:-translate-y-0.5"
-            }`}
-            style={
-              !isLTC
-                ? { borderColor: pillar.color + "40", color: pillar.color }
-                : {}
-            }
-            variant={isLTC ? "default" : "outline"}
-          >
-            {pillar.cta}
+        {isLTC ? (
+          <Link to="/patient-billing">
+            <Button
+              className="group/btn transition-all duration-300 font-semibold rounded-xl px-6 py-3 bg-[#E95D54] hover:bg-[#d44d44] text-white hover:shadow-lg hover:shadow-[#E95D54]/20"
+            >
+              {pillar.cta}
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+            </Button>
+          </Link>
+        ) : (
+          <a href="#contact">
+            <Button
+              className="group/btn transition-all duration-300 font-semibold rounded-xl px-6 py-3 bg-white border-2 hover:shadow-lg text-[#494546] hover:-translate-y-0.5"
+              style={{ borderColor: pillar.color + "40", color: pillar.color }}
+              variant="outline"
+            >
+              {pillar.cta}
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+            </Button>
+          </a>
+        )}
             <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
           </Button>
         </a>
