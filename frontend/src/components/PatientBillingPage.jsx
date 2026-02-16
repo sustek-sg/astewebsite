@@ -265,12 +265,20 @@ const PBCustomers = () => (
       <p className="text-[#6B6567] text-lg">Trusted by healthcare finance teams across nursing homes and LTC providers.</p>
     </div>
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-      {PB_CUSTOMERS.map((name, i) => (
-        <div key={i} className="bg-white border border-[#E0D1BB]/30 rounded-xl p-5 text-center transition-all duration-300 hover:shadow-md hover:border-[#308795]/20">
-          <div className="w-12 h-12 rounded-full bg-[#308795]/[0.08] flex items-center justify-center mx-auto mb-3">
-            <Building2 className="w-6 h-6 text-[#308795]" />
-          </div>
-          <p className="text-sm font-semibold text-[#2C2A2B] leading-snug">{name}</p>
+      {PB_CUSTOMERS.map((customer, i) => (
+        <div key={i} className="bg-white border border-[#E0D1BB]/30 rounded-xl p-5 flex flex-col items-center justify-center text-center transition-all duration-300 hover:shadow-md hover:border-[#308795]/20 min-h-[160px]">
+          {customer.logo ? (
+            <img
+              src={customer.logo}
+              alt={customer.name}
+              className="w-20 h-20 object-contain mb-3"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-full bg-[#308795]/[0.08] flex items-center justify-center mb-3">
+              <Building2 className="w-7 h-7 text-[#308795]" />
+            </div>
+          )}
+          <p className="text-sm font-semibold text-[#2C2A2B] leading-snug">{customer.name}</p>
         </div>
       ))}
     </div>
