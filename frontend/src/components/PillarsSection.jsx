@@ -147,9 +147,6 @@ const PillarCard = ({ pillar, index }) => {
             </Button>
           </a>
         )}
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-          </Button>
-        </a>
       </div>
     </div>
   );
