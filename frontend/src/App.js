@@ -62,6 +62,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/patient-billing" element={<PatientBillingLayout />} />
+          <Route path="/erp-crm" element={<ErpCrmLayout />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
