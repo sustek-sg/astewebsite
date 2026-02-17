@@ -1,5 +1,6 @@
 import { INDUSTRIES } from "../data/mock";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const IndustriesSection = () => {
   return (
@@ -15,8 +16,8 @@ export const IndustriesSection = () => {
             <span className="text-[#308795]">Industry Expertise That Matters</span>
           </h2>
           <p className="text-[#6B6567] text-lg leading-relaxed">
-            We lead with deep domain knowledge in Long-Term Care, supported by
-            proven solutions across key sectors.
+            We lead with deep domain knowledge in these Industry and Verticals,
+            supported by proven solutions across key sectors.
           </p>
         </div>
 
@@ -24,10 +25,9 @@ export const IndustriesSection = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {INDUSTRIES.map((ind, i) => {
             const Icon = ind.icon;
-            return (
+            const content = (
               <div
-                key={i}
-                className={`group relative rounded-2xl border p-7 transition-all duration-400 hover:shadow-lg hover:-translate-y-1 cursor-pointer ${
+                className={`group relative rounded-2xl border p-7 transition-all duration-400 hover:shadow-lg hover:-translate-y-1 cursor-pointer h-full ${
                   ind.featured
                     ? "bg-[#308795] border-[#308795] text-white sm:col-span-2 lg:col-span-1"
                     : "bg-white border-[#E0D1BB]/40 hover:border-[#308795]/30"
@@ -40,9 +40,7 @@ export const IndustriesSection = () => {
                 )}
                 <div
                   className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 ${
-                    ind.featured
-                      ? "bg-white/15"
-                      : "bg-[#308795]/[0.06]"
+                    ind.featured ? "bg-white/15" : "bg-[#308795]/[0.06]"
                   }`}
                 >
                   <Icon
@@ -52,7 +50,7 @@ export const IndustriesSection = () => {
                   />
                 </div>
                 <h3
-                  className={`text-xl font-bold mb-1.5 ${
+                  className={`text-lg font-bold mb-1.5 leading-snug ${
                     ind.featured ? "text-white" : "text-[#2C2A2B]"
                   }`}
                 >
@@ -76,6 +74,14 @@ export const IndustriesSection = () => {
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
+            );
+
+            return ind.href ? (
+              <Link key={i} to={ind.href} className="block">
+                {content}
+              </Link>
+            ) : (
+              <div key={i}>{content}</div>
             );
           })}
         </div>
