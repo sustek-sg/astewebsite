@@ -95,16 +95,17 @@ export const PILLARS = [
 
 export const INDUSTRIES = [
   {
-    name: "Long-Term Care",
+    name: "Long-Term Care & Geriatric Care Solutions",
     description: "Nursing Homes & Home Care",
     icon: HeartPulse,
     featured: true,
+    href: "/industries/ltc",
   },
-  { name: "Healthcare", description: "Clinics & Medical Groups", icon: Heart },
-  { name: "Distribution & Marine", description: "Supply Chain & Logistics", icon: Anchor },
-  { name: "Not-for-Profit", description: "Organisations & Charities", icon: HandHeart },
-  { name: "Retail & F&B", description: "Consumer & Hospitality", icon: ShoppingBag },
-  { name: "Sustainability", description: "ESG-driven Enterprises", icon: Leaf },
+  { name: "Retail & Distribution Solutions", description: "Retail Finance and Supply Chain", icon: ShoppingBag, href: "/industries/retail" },
+  { name: "Marine & Shipping Solutions", description: "Fleet Finance, Supply Chain & Logistics", icon: Anchor, href: "/industries/marine" },
+  { name: "Not-for-Profit Organisations (NPO) & Charities", description: "NPO Finance, Donor and Volunteer Management", icon: HandHeart, href: "/industries/npo" },
+  { name: "Food, Beverage & Hospitality Solutions", description: "Central Kitchen, Hospitality Finance and Inventory Management", icon: Heart, href: "/industries/fnb" },
+  { name: "Sustainability & ESG", description: "SME ESG Reporting & Sustainable Supply Chain", icon: Leaf, href: "/industries/esg" },
 ];
 
 export const PROOF_ITEMS = [
