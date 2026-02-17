@@ -194,7 +194,7 @@ export const FOOTER = {
     {
       heading: "Company",
       items: [
-        { label: "About Us", href: "#" },
+        { label: "About Us", href: "/about" },
         { label: "Careers", href: "#" },
         { label: "Contact", href: "#contact" },
       ],
