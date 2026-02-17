@@ -13,6 +13,7 @@ import { Footer } from "./components/Footer";
 import PatientBillingPage from "./components/PatientBillingPage";
 import ErpCrmPage from "./components/ErpCrmPage";
 import DataSciencePage from "./components/DataSciencePage";
+import IndustrySubPage from "./components/IndustrySubPage";
 
 const HomePage = () => {
   return (
