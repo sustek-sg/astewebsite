@@ -77,7 +77,7 @@ export const IndustriesSection = () => {
             );
 
             return ind.href ? (
-              <Link key={i} to={ind.href} className="block">
+              <Link key={i} to={ind.href} className="block" onClick={() => window.scrollTo(0, 0)}>
                 {content}
               </Link>
             ) : (
