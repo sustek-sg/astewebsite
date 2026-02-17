@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { NAV_LINKS, HERO } from "../data/mock";
 import { Button } from "./ui/button";
 import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -23,13 +24,13 @@ export const Header = () => {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-2">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-3 shrink-0">
+        <Link to="/" className="flex items-center gap-3 shrink-0">
           <img
             src="/assets/logo-full.svg"
             alt="Asterisk Computer"
             className="h-[120px] w-auto"
           />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-8">
@@ -46,13 +47,13 @@ export const Header = () => {
               {link.label}
             </a>
           ))}
-          <a href="#contact">
+          <Link to="/consultation">
             <Button
               className="bg-[#308795] hover:bg-[#267580] text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-[#308795]/20"
             >
               {HERO.primaryCTA.label}
             </Button>
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Toggle */}
@@ -79,11 +80,11 @@ export const Header = () => {
                 {link.label}
               </a>
             ))}
-            <a href="#contact" onClick={() => setMobileOpen(false)}>
+            <Link to="/consultation" onClick={() => setMobileOpen(false)}>
               <Button className="w-full bg-[#308795] hover:bg-[#267580] text-white text-sm font-medium mt-2 rounded-lg">
                 {HERO.primaryCTA.label}
               </Button>
-            </a>
+            </Link>
           </nav>
         </div>
       )}
