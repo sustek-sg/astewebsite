@@ -35,12 +35,12 @@ export const HeroSection = () => {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 mb-20 animate-slide-up-delay-2">
-            <a href={HERO.primaryCTA.href}>
+            <Link to={HERO.primaryCTA.href}>
               <Button className="bg-[#308795] hover:bg-[#267580] text-white font-semibold px-8 py-6 text-base rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#308795]/20 hover:-translate-y-0.5 group">
                 {HERO.primaryCTA.label}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
-            </a>
+            </Link>
             <a href={HERO.secondaryCTA.href}>
               <Button
                 variant="outline"
