@@ -180,7 +180,7 @@ export const CTA_OPTIONS = [
 ];
 
 export const FOOTER = {
-  tagline: "AI-enabled SME transformation partner since 1987.",
+  tagline: "Singapore SME Digital Transformation Partner since 1988.",
   links: [
     {
       heading: "Solutions",
