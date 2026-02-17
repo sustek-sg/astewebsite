@@ -27,13 +27,14 @@ const PBHero = () => (
     <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#E95D54]/[0.06] rounded-full translate-y-1/3 -translate-x-1/4" />
 
     <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16 lg:pt-40 lg:pb-24 w-full">
-      <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#A9B294] hover:text-[#E5BD77] mb-8 transition-colors">
-        <ArrowLeft className="w-4 h-4" /> Back to Home
-      </Link>
-
-      <div className="inline-flex items-center gap-2 bg-[#E95D54]/15 text-[#FBBC9F] text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
-        <span className="w-2 h-2 bg-[#E95D54] rounded-full animate-pulse" />
-        {PB_HERO.eyebrow}
+      <div className="flex items-center justify-between mb-8">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#A9B294] hover:text-[#E5BD77] transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Back to Home
+        </Link>
+        <div className="inline-flex items-center gap-2 bg-[#E95D54]/15 text-[#FBBC9F] text-sm font-semibold px-4 py-1.5 rounded-full">
+          <span className="w-2 h-2 bg-[#E95D54] rounded-full animate-pulse" />
+          {PB_HERO.eyebrow}
+        </div>
       </div>
 
       <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-5 max-w-4xl">
