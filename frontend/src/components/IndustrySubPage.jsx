@@ -81,9 +81,9 @@ export default function IndustrySubPage() {
           <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full -translate-y-1/3 translate-x-1/3" style={{ backgroundColor: data.color + "10" }} />
           <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16 lg:pt-40 lg:pb-24 w-full">
             <div className="flex items-center justify-between mb-8">
-              <Link to="/#industries" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#E5BD77] transition-colors" onClick={() => { setTimeout(() => { const el = document.getElementById('industries'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }}>
+              <button onClick={() => { navigate('/'); setTimeout(() => { const el = document.getElementById('industries'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 300); }} className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#E5BD77] transition-colors">
                 <ArrowLeft className="w-4 h-4" /> Back to Industries
-              </Link>
+              </button>
               <div className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-1.5 rounded-full" style={{ backgroundColor: data.color + "25", color: data.color }}>
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: data.color }} />
                 {data.eyebrow}
