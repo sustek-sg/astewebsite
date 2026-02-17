@@ -55,6 +55,7 @@ export const Footer = () => {
                     {isInternalLink(link.href) ? (
                       <Link
                         to={link.href}
+                        onClick={() => window.scrollTo(0, 0)}
                         className="text-sm text-[#8A8385] hover:text-[#E5BD77] transition-colors duration-200"
                       >
                         {link.label}
