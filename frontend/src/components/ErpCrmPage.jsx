@@ -38,7 +38,6 @@ const ERPHero = () => (
           {ERP_HERO.eyebrow}
         </div>
       </div>
-      </div>
 
       <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-5 max-w-4xl">
         {ERP_HERO.headline}
