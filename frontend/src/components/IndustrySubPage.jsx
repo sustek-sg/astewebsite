@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { ArrowRight, ArrowLeft, Check, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
