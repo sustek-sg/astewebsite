@@ -18,7 +18,7 @@ export const HERO = {
   headlineSuffix: "Built for Real Operations",
   subheadline:
     "From ERP and CRM to AI Design and Long-Term Care Billing, we turn complexity into scalable, intelligent systems.",
-  primaryCTA: { label: "Book an AI Strategy Consultation", href: "#contact" },
+  primaryCTA: { label: "Book a Strategy Consultation", href: "/consultation" },
   secondaryCTA: { label: "Explore Solutions", href: "#pillars" },
 };
 
