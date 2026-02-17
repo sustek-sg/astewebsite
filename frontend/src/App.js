@@ -82,6 +82,7 @@ function App() {
           <Route path="/data-science" element={<DataScienceLayout />} />
           <Route path="/industries/:slug" element={<IndustrySubPage />} />
           <Route path="/consultation" element={<ConsultationPage />} />
+          <Route path="/about" element={<AboutLayout />} />
         </Routes>
       </BrowserRouter>
       <Toaster position="top-right" richColors />
