@@ -1,6 +1,7 @@
 import { HERO, TRUST_ITEMS } from "../data/mock";
 import { Button } from "./ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const HeroSection = () => {
   return (
