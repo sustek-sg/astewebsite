@@ -80,7 +80,7 @@ export const Footer = () => {
         <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-[#6B6567]">{FOOTER.copyright}</p>
           <p className="text-xs text-[#6B6567]">
-            Powered by Asterisk Computer Pte Ltd
+            Powered by Asterisk Labs
           </p>
         </div>
       </div>
