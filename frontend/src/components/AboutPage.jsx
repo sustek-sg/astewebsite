@@ -22,12 +22,14 @@ export default function AboutPage() {
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#308795]/[0.06] rounded-full -translate-y-1/3 translate-x-1/3" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#E5BD77]/[0.04] rounded-full translate-y-1/3 -translate-x-1/4" />
         <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16 lg:pt-40 lg:pb-24 w-full">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-[#E5BD77] mb-8 transition-colors">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </Link>
-          <div className="inline-flex items-center gap-2 bg-[#E5BD77]/15 text-[#E5BD77] text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
-            <span className="w-2 h-2 bg-[#E5BD77] rounded-full animate-pulse" />
-            {ABOUT_HERO.eyebrow}
+          <div className="flex items-center justify-between mb-8">
+            <Link to="/" className="inline-flex items-center gap-2 text-sm text-white/40 hover:text-[#E5BD77] transition-colors">
+              <ArrowLeft className="w-4 h-4" /> Back to Home
+            </Link>
+            <div className="inline-flex items-center gap-2 bg-[#E5BD77]/15 text-[#E5BD77] text-sm font-semibold px-4 py-1.5 rounded-full">
+              <span className="w-2 h-2 bg-[#E5BD77] rounded-full animate-pulse" />
+              {ABOUT_HERO.eyebrow}
+            </div>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-2 max-w-4xl">
             {ABOUT_HERO.headline}
