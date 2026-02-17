@@ -71,6 +71,18 @@ const DataScienceLayout = () => {
   );
 };
 
+const AboutLayout = () => {
+  return (
+    <>
+      <Header />
+      <main>
+        <AboutPage />
+      </main>
+      <Footer />
+    </>
+  );
+};
+
 function App() {
   return (
     <div className="App">
