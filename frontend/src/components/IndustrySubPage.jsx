@@ -56,6 +56,7 @@ const ContactForm = ({ data }) => {
 
 export default function IndustrySubPage() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const data = industries[slug];
 
   if (!data) return (
