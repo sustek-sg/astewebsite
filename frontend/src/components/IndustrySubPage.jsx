@@ -79,12 +79,14 @@ export default function IndustrySubPage() {
         <section className={`relative min-h-[80vh] flex flex-col justify-center ${data.heroBg} overflow-hidden`}>
           <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full -translate-y-1/3 translate-x-1/3" style={{ backgroundColor: data.color + "10" }} />
           <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16 lg:pt-40 lg:pb-24 w-full">
-            <Link to="/#industries" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#E5BD77] mb-8 transition-colors">
-              <ArrowLeft className="w-4 h-4" /> Back to Industries
-            </Link>
-            <div className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-1.5 rounded-full mb-6" style={{ backgroundColor: data.color + "25", color: data.color }}>
-              <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: data.color }} />
-              {data.eyebrow}
+            <div className="flex items-center justify-between mb-8">
+              <Link to="/#industries" className="inline-flex items-center gap-2 text-sm text-white/50 hover:text-[#E5BD77] transition-colors" onClick={() => { setTimeout(() => { const el = document.getElementById('industries'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }}>
+                <ArrowLeft className="w-4 h-4" /> Back to Industries
+              </Link>
+              <div className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-1.5 rounded-full" style={{ backgroundColor: data.color + "25", color: data.color }}>
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: data.color }} />
+                {data.eyebrow}
+              </div>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white leading-[1.1] tracking-tight mb-5 max-w-4xl">{data.headline}</h1>
             <p className="text-lg lg:text-xl text-white/60 leading-relaxed max-w-2xl mb-12">{data.subheadline}</p>
