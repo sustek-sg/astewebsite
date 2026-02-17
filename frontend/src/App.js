@@ -15,6 +15,7 @@ import ErpCrmPage from "./components/ErpCrmPage";
 import DataSciencePage from "./components/DataSciencePage";
 import IndustrySubPage from "./components/IndustrySubPage";
 import ConsultationPage from "./components/ConsultationPage";
+import AboutPage from "./components/AboutPage";
 
 const HomePage = () => {
   return (
